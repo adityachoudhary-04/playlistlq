@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { StudySource } from "@/components/planner/study-source";
 import { Header, Footer } from "@/components/layout/chrome";
 import "./globals.css";
@@ -17,5 +18,6 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
   return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
     <body><a href="#content" className="skip-link">Skip to content</a><Header />
       <main id="content" className="shell"><StudySource>{children}</StudySource></main><Footer />
+      <SpeedInsights />
     </body></html>;
 }
