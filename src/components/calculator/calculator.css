@@ -1,0 +1,81 @@
+.calc-field {
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+}
+.calc-field[aria-invalid="true"] { border-color: var(--accent); }
+.calc-note, .speed-comparison caption { color: var(--muted); font-size: .8rem; }
+.duration-settings {
+  padding: 12px 21px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .875rem;
+}
+.duration-settings h3 { font-weight: 670; }
+.duration-settings label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); }
+.selection-metrics { row-gap: 18px; }
+.selection-metrics div:nth-child(4) { border-left: 0; }
+.selection-metrics p { white-space: normal; align-items: flex-start; }
+.selection-metrics p svg { flex: none; }
+.selection-metrics strong { overflow-wrap: anywhere; }
+.speed-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.speed-custom { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) 94px; gap: 12px; }
+.speed-custom label, .video-tools label, .video-speed {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.speed-custom input { width: 100%; }
+.speed-custom input[type="range"] { accent-color: var(--accent); height: 34px; cursor: pointer; }
+.speed-custom + .calc-note { margin: 8px 0 14px; }
+.speed-summary > strong { display: block; overflow-wrap: anywhere; }
+.time-extra { color: var(--ink); }
+.time-extra b { background: var(--surface); }
+.time-saved b { flex-shrink: 0; }
+.speed-comparison { margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--border); }
+.speed-comparison summary { cursor: pointer; font-size: .875rem; font-weight: 650; }
+.speed-comparison table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 8px; }
+.speed-comparison caption { text-align: left; padding-bottom: 6px; }
+.speed-comparison th, .speed-comparison td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.speed-comparison th:first-child { width: 27%; }
+.speed-comparison .current-speed { background: var(--tint); }
+.video-tools { display: grid; gap: 12px; padding: 15px 21px; border-bottom: 1px solid var(--border); }
+.video-actions, .range-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.range-form input { width: 83px; }
+.range-form .button, .video-actions .button { min-height: 34px; }
+.video-filters { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+.video-filters .calc-field, .video-speed input { width: 100%; }
+.video-tools .form-error { margin: 0; }
+.selectable-videos li { display: grid; gap: 7px; padding-block: 12px; }
+.video-row-top, .video-row-bottom { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.video-row-top input { flex-shrink: 0; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+.video-row-top .lesson-index { min-width: 2.5em; }
+.video-row-top .thumb-link { flex-shrink: 0; }
+.video-thumb-placeholder { display: grid; place-items: center; width: 68px; height: 42px; flex-shrink: 0; border-radius: 5px; background: var(--surface-soft); color: var(--muted); }
+.video-row-bottom { align-items: start; justify-content: space-between; padding-left: 26px; }
+.video-timings { display: grid; flex: 1; min-width: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.video-timings dt { color: var(--muted); font-size: .75rem; }
+.video-timings dd { font-size: .82rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.video-speed { width: 84px; flex-shrink: 0; }
+.video-speed-error { color: var(--accent); }
+.video-pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 21px; border-top: 1px solid var(--border); font-size: .8rem; }
+.video-pagination button:disabled { cursor: default; }
+@media (max-width: 540px) {
+  .duration-settings, .video-tools, .video-pagination { padding-inline: 13px; }
+  .video-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-filters label:first-child { grid-column: 1 / -1; }
+  .video-thumb-placeholder { width: 47px; height: 34px; }
+  .video-row-bottom { padding-left: 0; gap: 6px; }
+  .video-speed { width: 73px; }
+}

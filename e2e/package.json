@@ -1,0 +1,5 @@
+{
+  "name": "playlistiq-browser-checks",
+  "private": true,
+  "devDependencies": { "playwright": "1.57.0" }
+}

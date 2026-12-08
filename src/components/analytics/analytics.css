@@ -1,0 +1,57 @@
+.analytics-disclosure { margin-top: 24px; padding: 18px; min-width: 0; }
+.analytics-disclosure > summary, .chart-data > summary, .compare-schedule > summary, .compare-duplicates > summary { cursor: pointer; font-weight: 650; }
+.analytics-disclosure > summary { font-size: 1.1rem; }
+.analytics-content, .compare-content { display: grid; gap: 16px; margin-top: 16px; min-width: 0; }
+.analytics-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.chart-panel { padding: 16px; min-width: 0; }
+.chart-panel h3, .compare-panel h2 { font-size: 1.02rem; font-weight: 680; }
+.chart-plot { height: 242px; min-width: 0; margin-top: 6px; }
+.chart-empty { margin-top: 10px; }
+.analytics-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.analytics-legend li { list-style: none; display: flex; align-items: center; gap: 5px; }
+.analytics-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.chart-panel { --chart-other: #485f90; }
+.dark .chart-panel { --chart-other: #a7bcef; }
+.chart-data { font-size: .825rem; margin-top: 8px; }
+.analytics-table-wrap { max-width: 100%; overflow: auto; margin-top: 10px; }
+.chart-data .analytics-table-wrap { max-height: 18rem; }
+.analytics-table-wrap table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.analytics-table-wrap th, .analytics-table-wrap td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.analytics-table-wrap th { font-weight: 650; }
+.analytics-table-wrap thead { background: var(--surface-soft); }
+.analytics-ranked { list-style: decimal; margin: 8px 0 0; padding-left: 1.4rem; }
+.analytics-ranked li { margin-block: 4px; overflow-wrap: anywhere; }
+.analytics-ranked span { color: var(--muted); }
+.analytics-month { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-block: 8px; }
+.compare-workspace { padding-block: 36px; }
+.compare-panel, .compare-schedule, .compare-duplicates { min-width: 0; padding: 16px; }
+.compare-panel > * + *, .compare-duplicates > * + * { margin-top: 10px; }
+.compare-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.compare-inputs label { display: grid; gap: 4px; color: var(--muted); font-size: .85rem; }
+.compare-inputs label:first-child { flex: 1 1 230px; min-width: 0; }
+.compare-inputs input, .compare-inputs select { max-width: 100%; }
+.compare-add-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.compare-list { display: grid; gap: 6px; margin-bottom: 0; padding: 0; }
+.compare-list li { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; gap: 8px; background: var(--surface-soft); border-radius: 6px; }
+.compare-list li > :first-child, .compare-duplicates li { min-width: 0; overflow-wrap: anywhere; }
+.compare-list li > :last-child { flex-shrink: 0; }
+.compare-duplicates ul { padding-left: 1.2rem; list-style: disc; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(245px, 100%),1fr)); gap: 12px; }
+.compare-card { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); overflow-wrap: anywhere; }
+.compare-card h3, .compare-card dd { font-weight: 650; }
+.compare-card dl { display: grid; gap: 6px; margin-top: 10px; font-size: .84rem; }
+.compare-card dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.compare-card dt { color: var(--muted); }
+.compare-card dd { margin: 0; }
+.compare-schedule > .plan-output { margin-top: 12px; }
+.compare-print-only { display: none; }
+.compare-settings { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.compare-settings select { margin-left: 6px; }
+@media (max-width: 700px) { .analytics-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 420px) { .analytics-disclosure, .chart-panel, .compare-panel { padding: 12px; } .chart-plot { height: 208px; } }
+@media print {
+  body:has(.compare-schedule) .site-header, body:has(.compare-schedule) .site-footer,
+  .compare-workspace .no-print { display: none !important; }
+  .compare-print-only { display: block; }
+  .compare-schedule .panel { border: 0; box-shadow: none; color: #111; background: white; }
+}

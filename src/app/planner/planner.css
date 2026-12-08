@@ -1,0 +1,48 @@
+.plan-shell { padding-block: 36px; }
+.plan-intro { margin-bottom: 20px; }
+.plan-intro h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: -.04em; font-weight: 720; }
+.plan-intro p,.plan-card p,.plan-days li span { color: var(--muted); }
+.plan-intro .count-pill { margin-left: 10px; }
+.plan-layout { display:grid; grid-template-columns: minmax(255px, .8fr) minmax(0, 1.7fr); align-items:start; gap:20px; }
+.plan-shell h2 { font-size: 1.15rem; font-weight: 680; }
+.plan-output,.plan-controls { display:grid; gap:16px; }
+.plan-controls,.plan-card,.plan-selection { padding:20px; min-width:0; }
+.plan-selection { margin-bottom:20px; }
+.plan-selection summary,.plan-days summary { cursor:pointer; font-weight:620; }
+.plan-toolbar,.plan-fields,.mode-options,.weekday-options { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.plan-toolbar { justify-content:space-between; margin:14px 0; }
+.plan-speed,.inline-check,.mode-options label,.weekday-options label { display:inline-flex; align-items:center; gap:6px; }
+.plan-speed { flex-wrap:wrap; }
+.plan-speed input { width:6rem; }
+.plan-controls legend { font-size:.9rem; font-weight:650; margin-bottom:6px; }
+.plan-controls label,.plan-days p,.plan-card p,.plan-days li,.plan-toolbar { font-size:.875rem; }
+.plan-controls input[type=checkbox],.plan-controls input[type=radio] { accent-color:var(--accent); }
+.plan-fields { align-items:end; }
+.plan-fields label { display:grid; gap:4px; flex:1 1 65px; min-width:0; }
+.plan-fields input { width:100%; min-width:0; }
+.weekday-options { margin-top:6px; }
+.plan-output .panel-heading { gap:8px; flex-wrap:wrap; }
+.finish-date { display:block; font-size:1.45rem; margin:12px 0 2px; }
+.deadline-summary { border-top:1px solid var(--border); padding-top:12px; margin-top:14px; }
+.deadline-summary dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:12px; margin:12px 0 0; }
+.deadline-summary dt { color:var(--muted); font-size:.8rem; }
+.deadline-summary dd { margin:0; font-weight:650; }
+.plan-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; margin-top:14px; }
+.plan-calendar > * { padding:6px 0; font-size:.85rem; }
+.plan-calendar button { border-radius:6px; background:var(--tint); color:var(--accent); font-weight:680; }
+.plan-calendar span { color:var(--muted); }
+.plan-days details { border-top:1px solid var(--border); padding:10px 0; }
+.plan-days h2 { margin-bottom:10px; }
+.plan-days ol { padding:0; margin-top:8px; }
+.plan-days li { display:grid; margin:6px 0; overflow-wrap:anywhere; }
+@media (max-width:760px) { .plan-layout { grid-template-columns:minmax(0,1fr); } .plan-card,.plan-controls,.plan-selection { padding:16px; } }
+@media print {
+  .site-header,.site-footer,.no-print,.plan-controls { display:none!important; }
+  .plan-shell { width:100%; padding:0; }
+  .plan-layout,.plan-output { display:block; }
+  .plan-shell .panel { border:0; box-shadow:none; padding:8px 0; color:#111; background:white; }
+  .plan-days summary { break-after:avoid; }
+  .plan-days li { break-inside:avoid; }
+  .plan-shell p,.plan-days li span { color:#333; }
+  body:has(.plan-shell) { color:#111; background:white; }
+}
